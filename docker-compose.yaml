@@ -19,8 +19,8 @@ services:
     ports:
       - 3306:3306
     volumes:
-      - .docker/mysql:/var/lib/mysql
-      - ./.docker/mysql-init/wallet:/docker-entrypoint-initdb.d
+      - mysql_data:/var/lib/mysql
+      - ./db/init_wallet.sql:/docker-entrypoint-initdb.d/init_wallet.sql:ro
 
   zookeeper:
     image: 'confluentinc/cp-zookeeper:6.1.0'
@@ -82,9 +82,8 @@ services:
     ports:
       - 3307:3306
     volumes:
-      - .docker/mysql-balances:/var/lib/mysql
-      - ./.docker/mysql-init/balances:/docker-entrypoint-initdb.d
-
+      - mysql_balances_data:/var/lib/mysql
+      - ./db/init_balances.sql:/docker-entrypoint-initdb.d/init_balances.sql:ro
   balances:
     build:
       context: ./services/balances
@@ -102,3 +101,7 @@ services:
       DB_PASSWORD: root
       DB_NAME: balances
       PORT: 3003
+
+volumes:
+  mysql_data:
+  mysql_balances_data:
