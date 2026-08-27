@@ -1,0 +1,31 @@
+### Create client (Wallet Core)
+POST http://localhost:8080/clients
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "email": "alice@example.com"
+}
+
+### Create account for client
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{
+  "client_id": "c1"
+}
+
+### Create transaction
+POST http://localhost:8080/transactions
+Content-Type: application/json
+
+{
+  "account_id_from": "account-1",
+  "account_id_to": "account-2",
+  "amount": 100
+}
+
+### Check balance (Balances service)
+GET http://localhost:3003/balances/account-1
+
+GET http://localhost:3003/balances/account-2
